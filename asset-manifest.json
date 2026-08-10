@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/B_Food_Nawabshah/static/css/main.9c4dd12a.css",
+    "main.js": "/B_Food_Nawabshah/static/js/main.a6f9d36b.js",
+    "static/js/453.3852239a.chunk.js": "/B_Food_Nawabshah/static/js/453.3852239a.chunk.js",
+    "index.html": "/B_Food_Nawabshah/index.html",
+    "main.9c4dd12a.css.map": "/B_Food_Nawabshah/static/css/main.9c4dd12a.css.map",
+    "main.a6f9d36b.js.map": "/B_Food_Nawabshah/static/js/main.a6f9d36b.js.map",
+    "453.3852239a.chunk.js.map": "/B_Food_Nawabshah/static/js/453.3852239a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9c4dd12a.css",
+    "static/js/main.a6f9d36b.js"
+  ]
+}
