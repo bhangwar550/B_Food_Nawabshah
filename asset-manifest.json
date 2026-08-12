@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/B_Food_Nawabshah/static/css/main.b7de0d7e.css",
-    "main.js": "/B_Food_Nawabshah/static/js/main.70b3f0b6.js",
+    "main.js": "/B_Food_Nawabshah/static/js/main.8dfc2357.js",
     "static/js/453.3852239a.chunk.js": "/B_Food_Nawabshah/static/js/453.3852239a.chunk.js",
     "index.html": "/B_Food_Nawabshah/index.html",
     "main.b7de0d7e.css.map": "/B_Food_Nawabshah/static/css/main.b7de0d7e.css.map",
-    "main.70b3f0b6.js.map": "/B_Food_Nawabshah/static/js/main.70b3f0b6.js.map",
+    "main.8dfc2357.js.map": "/B_Food_Nawabshah/static/js/main.8dfc2357.js.map",
     "453.3852239a.chunk.js.map": "/B_Food_Nawabshah/static/js/453.3852239a.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.b7de0d7e.css",
-    "static/js/main.70b3f0b6.js"
+    "static/js/main.8dfc2357.js"
   ]
 }
