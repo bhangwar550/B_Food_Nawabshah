@@ -47,7 +47,7 @@ export default function FoodCard({ item, onAddToCart }) {
           </p>
         </div>
 
-        {/* Order Now Button - Item add karega aur feedback dega */}
+        {/* Order Now Button - Item add karega aur animated arrow/feedback dega */}
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={handleAdd}
@@ -60,7 +60,12 @@ export default function FoodCard({ item, onAddToCart }) {
           }`}
         >
           <span>{added ? 'Added to Cart!' : 'Order Now'}</span>
-          <span className="group-hover:translate-x-1 transition-transform">{added ? '✅' : '🛒'}</span>
+          {!added && (
+            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 animate-pulse">
+              ➔
+            </span>
+          )}
+          <span>{added ? '✅' : '🛒'}</span>
         </motion.button>
       </div>
     </motion.div>

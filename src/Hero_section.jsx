@@ -1,13 +1,90 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Hero_section({ onExploreMenu }) {
-  // Typewriter Words List
   const words = ["At Your Doorstep", "In Minutes", "Hot & Crispy"];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [typingSpeed, setTypingSpeed] = useState(150);
+
+  const canvasRef = useRef(null);
+
+  // Canvas 3D Particle Cloud Animation Effect (like reference image)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+
+    let width = (canvas.width = canvas.offsetWidth);
+    let height = (canvas.height = canvas.offsetHeight);
+
+    const handleResize = () => {
+      if (!canvas) return;
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    // Particle Configuration
+    const particleCount = 180;
+    const particles = [];
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: (Math.random() - 0.5) * width * 1.5,
+        y: (Math.random() - 0.5) * height * 1.5,
+        z: Math.random() * width,
+        size: Math.random() * 2.5 + 0.5,
+        color: Math.random() > 0.75 ? '#ef4444' : Math.random() > 0.4 ? '#ffffff' : '#60a5fa',
+        speedZ: Math.random() * 1.5 + 0.5,
+      });
+    }
+
+    const render = () => {
+      ctx.fillStyle = '#020617'; // Deep blue-black background
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+
+      particles.forEach((p) => {
+        p.z -= p.speedZ;
+        if (p.z <= 0) {
+          p.z = width;
+          p.x = (Math.random() - 0.5) * width * 1.5;
+          p.y = (Math.random() - 0.5) * height * 1.5;
+        }
+
+        const k = 250 / p.z;
+        const px = p.x * k + cx;
+        const py = p.y * k + cy;
+
+        if (px >= 0 && px <= width && py >= 0 && py <= height) {
+          const size = Math.max(0.1, p.size * k);
+          const alpha = Math.min(1, (width - p.z) / width);
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(px, py, size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
 
   // 20 Menu Items List for the Flipping Book
   const menuPages = [
@@ -66,17 +143,13 @@ export default function Hero_section({ onExploreMenu }) {
   }, [currentText, isDeleting, currentWordIndex, typingSpeed]);
 
   return (
-    <section className="relative bg-gradient-to-br from-red-50 via-white to-orange-50 py-16 md:py-24 overflow-hidden border-b border-gray-100">
+    <section className="relative bg-slate-950 py-16 md:py-24 overflow-hidden border-b border-slate-800 text-white">
       
-      {/* Prominent Slanted Diagonal Background Lines & Glowing Decor */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-96 h-96 bg-red-400/20 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/3 -right-20 w-80 h-80 bg-orange-400/15 rounded-full blur-2xl"></div>
-
-        {/* Diagonal Stripes / Lines */}
-        <div className="absolute -top-10 -right-20 w-[120%] h-96 bg-gradient-to-l from-red-500/10 via-transparent to-transparent transform -rotate-12 pointer-events-none border-t border-red-500/20"></div>
-        <div className="absolute top-20 -right-20 w-[120%] h-96 bg-gradient-to-l from-orange-500/10 via-transparent to-transparent transform -rotate-12 pointer-events-none border-t border-orange-500/15"></div>
-      </div>
+      {/* 3D Particle Canvas Background */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full pointer-events-none z-0"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -88,20 +161,20 @@ export default function Hero_section({ onExploreMenu }) {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="text-center lg:text-left"
           >
-            <div className="inline-flex items-center space-x-2 bg-red-100/80 text-red-600 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-6 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            <div className="inline-flex items-center space-x-2 bg-red-950/80 border border-red-800/50 text-red-400 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-6 shadow-sm backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
               <span>Fastest Delivery in Nawabshah</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
               Hot & Delicious Food 
-              <span className="text-red-600 block mt-1 min-h-[1.2em]">
+              <span className="text-red-500 block mt-1 min-h-[1.2em]">
                 {currentText}
-                <span className="animate-blink font-light text-red-500">|</span>
+                <span className="animate-blink font-light text-red-400">|</span>
               </span>
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0">
+            <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0">
               Satisfy your cravings with B Food Nawabshah. Fresh burgers, crispy pizzas, and traditional meals delivered instantly via WhatsApp.
             </p>
 
@@ -110,12 +183,12 @@ export default function Hero_section({ onExploreMenu }) {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={onExploreMenu}
-                className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-red-200 transition text-base cursor-pointer"
+                className="w-full sm:w-auto bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-red-900/40 transition text-base cursor-pointer"
               >
                 Order Now 🍔
               </motion.button>
               
-              <div className="flex items-center space-x-3 text-gray-500 font-medium text-sm px-4 py-2">
+              <div className="flex items-center space-x-3 text-slate-400 font-medium text-sm px-4 py-2">
                 <span className="text-2xl">🛵</span>
                 <span>Super Fast Delivery within 30 Mins</span>
               </div>
@@ -131,12 +204,12 @@ export default function Hero_section({ onExploreMenu }) {
               scale: { duration: 0.6 },
               y: { repeat: Infinity, duration: 4, ease: "easeInOut" } 
             }}
-            className="relative flex justify-center perspective-1000"
+            className="relative flex justify-center perspective-1000 z-10"
           >
-            <div className="relative w-full max-w-md h-80 sm:h-96 rounded-3xl shadow-2xl border-4 border-white p-6 flex flex-col justify-between overflow-hidden group bg-gradient-to-tr from-amber-950 via-red-950 to-neutral-900">
+            <div className="relative w-full max-w-md h-80 sm:h-96 rounded-3xl shadow-2xl border-4 border-slate-800 p-6 flex flex-col justify-between overflow-hidden group bg-gradient-to-tr from-slate-900 via-zinc-900 to-black backdrop-blur-md">
               
               {/* Glowing Ambient Light Effect behind the Book */}
-              <div className="absolute inset-0 bg-gradient-to-r from-red-600/30 to-orange-500/30 blur-xl pointer-events-none"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-red-600/20 to-orange-500/20 blur-xl pointer-events-none"></div>
 
               {/* Book Spine Effect */}
               <div className="absolute left-0 inset-y-0 w-5 bg-gradient-to-r from-black/60 to-black/20 border-r border-white/10 shadow-inner z-10"></div>
@@ -181,7 +254,7 @@ export default function Hero_section({ onExploreMenu }) {
               </div>
 
               {/* Book Footer / Page Counter */}
-              <div className="relative z-20 flex justify-between items-center pt-2 border-t border-white/10 text-xs font-bold text-gray-300 pl-3">
+              <div className="relative z-20 flex justify-between items-center pt-2 border-t border-white/10 text-xs font-bold text-slate-300 pl-3">
                 <span>⚡ Fresh & Hot Delivery</span>
                 <span className="text-amber-400 font-black">Item {currentPage + 1} of 20</span>
               </div>
@@ -191,7 +264,7 @@ export default function Hero_section({ onExploreMenu }) {
 
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-red-200 to-transparent"></div>
+      <div className="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-red-500/40 to-transparent"></div>
     </section>
   );
 }
